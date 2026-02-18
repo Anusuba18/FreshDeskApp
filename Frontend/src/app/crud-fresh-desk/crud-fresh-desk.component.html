@@ -1,0 +1,184 @@
+<div class="component">
+
+  <div class="table-section">
+    <h2 class="title">Ticket List</h2>
+
+    <div class="top-bar">
+     <button class="btn-primary" (click)="openCreate()">
+  + Create Ticket
+</button>
+
+    </div>
+
+    <div class="search-bar">
+
+      <input
+        type="text"
+        placeholder="Search by id, subject, description, email, status..."
+        [(ngModel)]="searchText"
+        (input)="filterTickets()"
+      />
+
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="filterTickets()">
+        Search
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="searchText=''; filteredTickets=tickets">
+        Clear
+      </button>
+
+    </div>
+
+    <table class="ticket-table">
+
+      <thead>
+        <tr>
+          <th class="center">ID</th>
+          <th class="center">Subject</th>
+          <th class="center">Description</th>
+          <th class="center">Email</th>
+          <th class="center">Status</th>
+          <th class="center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let t of filteredTickets">
+          <td>{{ t.id }}</td>
+          <td>{{ t.subject }}</td>
+          <td>{{ t.description | stripHtml }}</td>
+          <td>{{ t.email }}</td>
+          <td>{{ getStatusText(t.status) }}</td>
+          <td>
+            <button class="btn-edit" (click)="editTicket(t)">
+              Edit
+            </button>
+            <button class="btn-delete" (click)="deleteTicket(t.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
+
+
+<div class="popup-overlay" *ngIf="showCreatePopup">
+  <div class="popup-content">
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="showCreatePopup = false">
+      ✖
+    </button>
+
+    <h2 class="title">Create Ticket</h2>
+
+    <form class="ticket-form" (ngSubmit)="submitTicket()">
+
+      <input type="text"
+             placeholder="Subject"
+             [(ngModel)]="ticketForm.subject"
+             name="subject"
+             required />
+
+      <textarea placeholder="Description"
+                [(ngModel)]="ticketForm.description"
+                name="description"
+                required></textarea>
+
+      <input type="email"
+             placeholder="Email"
+             [(ngModel)]="ticketForm.email"
+             name="email"
+             required />
+
+      <div class="row">
+        <select [(ngModel)]="ticketForm.priority" name="priority">
+          <option [value]="1">Low</option>
+          <option [value]="2">Medium</option>
+          <option [value]="3">High</option>
+          <option [value]="4">Urgent</option>
+        </select>
+
+        <select [(ngModel)]="ticketForm.status" name="status">
+          <option [value]="2">Open</option>
+          <option [value]="3">Pending</option>
+          <option [value]="4">Resolved</option>
+          <option [value]="5">Closed</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" type="submit">
+        Create
+      </button>
+
+    </form>
+  </div>
+</div>
+
+
+<div class="popup-overlay" *ngIf="showEditPopup">
+  <div class="popup-content">
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="showEditPopup = false">
+      ✖
+    </button>
+
+    <h2 class="title">Update Ticket</h2>
+
+    <form class="ticket-form" (ngSubmit)="submitTicket()">
+
+      <input type="text"
+             placeholder="Subject"
+             [(ngModel)]="ticketForm.subject"
+             name="subject"
+             required />
+
+      <textarea placeholder="Description"
+                [(ngModel)]="ticketForm.description"
+                name="description"
+                required></textarea>
+
+      <input type="email"
+             placeholder="Email"
+             [(ngModel)]="ticketForm.email"
+             name="email"
+             disabled />
+
+      <div class="row">
+        <select [(ngModel)]="ticketForm.priority" name="priority">
+          <option [value]="1">Low</option>
+          <option [value]="2">Medium</option>
+          <option [value]="3">High</option>
+          <option [value]="4">Urgent</option>
+        </select>
+
+        <select [(ngModel)]="ticketForm.status" name="status">
+          <option [value]="2">Open</option>
+          <option [value]="3">Pending</option>
+          <option [value]="4">Resolved</option>
+          <option [value]="5">Closed</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" type="submit">
+        Update
+      </button>
+
+    </form>
+  </div>
+</div>

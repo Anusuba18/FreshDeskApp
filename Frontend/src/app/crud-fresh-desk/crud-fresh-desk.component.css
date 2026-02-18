@@ -1,0 +1,261 @@
+/* MAIN CONTAINER */
+.component {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  background: linear-gradient(135deg, #f4f7fb, #eef2f7);
+  min-height: 89vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  margin-right: 20px;
+}
+
+.btn-primary,.btn-clear
+.btn-create {
+  background: linear-gradient(45deg, #28a745, #34d058);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.btn-create {
+  margin-right: 40px;
+}
+
+.btn-primary:hover,.btn-clear:hover
+.btn-create:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(40,167,69,0.3);
+}
+
+.table-section {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 20px 20px 20px rgba(10, 10, 10, 0.08);
+}
+
+.title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #2c3e50;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.search-bar input {
+  width: 380px;   
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.search-bar input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+  outline: none;
+}
+
+
+.ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.ticket-table th {
+  background: #f3f6fa;
+  padding: 14px;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 2px solid #eaeaea;
+}
+
+/* Reduce Description Column Width */
+.ticket-table th:nth-child(3),
+.ticket-table td:nth-child(3) {
+  width: 550px;        /* reduce size here */
+  max-width: 550px;
+  white-space: nowrap; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ORANGE COLOR FOR ID & DESCRIPTION HEADER
+.ticket-table th:nth-child(1),
+.ticket-table th:nth-child(3) {
+  color: #ff7a00;
+} */
+
+/* TABLE DATA */
+.ticket-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 14px;
+}
+
+.ticket-table tr:hover {
+  background: #f9fbff;
+  transition: 0.2s;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.btn-edit {
+  background: linear-gradient(45deg, #007bff, #3399ff);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-right: 5px;
+
+
+}
+
+.btn-edit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+}
+
+.btn-delete {
+  background: linear-gradient(45deg, #dc3545, #ff4b5c);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220,53,69,0.3);
+}
+
+/* CLEAR BUTTON */
+.btn-clear {
+ background: linear-gradient(45deg, #28a745, #34d058);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.btn-clear:hover {
+  background: linear-gradient(45deg, #60c26b, #47c655);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(108,117,125,0.3);
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  width: 550px;       
+  max-width: 95%;
+  padding: 30px;
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: popupAnimation 0.25s ease-in-out;
+}
+
+@keyframes popupAnimation {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ticket-form input,
+.ticket-form textarea,
+.ticket-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.ticket-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+
+  .popup-content {
+    width: 95%;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "/freshdesk": {
+    "target": "https://anuvarshinibalu18.freshdesk.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/freshdesk": ""
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# .NET Backend
+Backend/bin/
+Backend/obj/
+Backend/*.user
+Backend/*.suo
+Backend/.vs/
+
+# Angular Frontend
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.angular/
+Frontend/.vscode/
